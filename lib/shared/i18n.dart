@@ -73,6 +73,11 @@ const Map<String, Map<AppLocale, String>> _strings = {
     AppLocale.id: 'Terjadi kesalahan. Silakan coba lagi.',
   },
 
+  'alreadyRegisteredPatient': {
+    AppLocale.en: 'You already have a patient record linked to this account.',
+    AppLocale.id: 'Akun Anda sudah tertaut dengan catatan pasien.',
+  },
+
   // Bottom nav labels
   'home': {AppLocale.en: 'Home', AppLocale.id: 'Beranda'},
   'screening': {AppLocale.en: 'Screening', AppLocale.id: 'Skrining'},

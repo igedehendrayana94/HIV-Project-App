@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../../core/api_client.dart';
@@ -34,6 +35,34 @@ class _RegisterPatientScreenState extends State<RegisterPatientScreen> {
   DateTime? _dob;
   bool _saving = false;
   String? _error;
+  // Only the self-registration flow (no titleKey override) can already have a linked
+  // Patient -- a Provider registering someone else always hits this screen fresh, so the
+  // check below is skipped entirely for that path.
+  bool _checkingLink = false;
+  bool _alreadyLinked = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.titleKey == null) _checkAlreadyLinked();
+  }
+
+  // Found via heuristic-evaluation review, not a user report: this screen had no guard at
+  // all against an already-linked patient filling out the whole form only to hit a 409 on
+  // submit -- the web equivalent page correctly self-hides once linked, this one never did.
+  Future<void> _checkAlreadyLinked() async {
+    setState(() => _checkingLink = true);
+    try {
+      await dio.get('/patients/me/history');
+      if (mounted) setState(() => _alreadyLinked = true);
+    } on DioException {
+      // 404 "No patient record linked..." is the expected not-yet-registered case; any
+      // other failure (network blip, 401 mid-session) also just falls through to the form
+      // as-is -- submit's own 409 handling is the backstop for a real already-linked case.
+    } finally {
+      if (mounted) setState(() => _checkingLink = false);
+    }
+  }
 
   Future<void> _pickDob() async {
     final now = DateTime.now();
@@ -74,10 +103,39 @@ class _RegisterPatientScreenState extends State<RegisterPatientScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appBar = AppBar(
+      title: Text(widget.titleKey != null ? AppStrings.t(widget.titleKey!) : AppStrings.t('registerAsPatient')),
+    );
+
+    if (_checkingLink) {
+      return Scaffold(appBar: appBar, body: const Center(child: CircularProgressIndicator()));
+    }
+    if (_alreadyLinked) {
+      return Scaffold(
+        appBar: appBar,
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.check_circle_outline, size: 48),
+                const SizedBox(height: AppSpacing.md),
+                Text(AppStrings.t('alreadyRegisteredPatient'), textAlign: TextAlign.center),
+                const SizedBox(height: AppSpacing.lg),
+                FilledButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: Text(AppStrings.t('back')),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.titleKey != null ? AppStrings.t(widget.titleKey!) : AppStrings.t('registerAsPatient')),
-      ),
+      appBar: appBar,
       body: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
         child: Form(
