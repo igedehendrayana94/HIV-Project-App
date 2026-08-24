@@ -181,11 +181,13 @@ class _ScreeningQuestionsScreenState extends ConsumerState<ScreeningQuestionsScr
                         ),
                         IconButton(
                           icon: const Icon(Icons.edit_outlined),
+                          tooltip: AppStrings.t('edit'),
                           onPressed: () => Navigator.of(context)
                               .push(MaterialPageRoute(builder: (_) => _QuestionFormScreen(existing: item))),
                         ),
                         IconButton(
                           icon: const Icon(Icons.delete_outline),
+                          tooltip: AppStrings.t('delete'),
                           onPressed: () async {
                             final ok = await confirmAction(
                               context,
@@ -383,6 +385,7 @@ class _QuestionFormScreenState extends ConsumerState<_QuestionFormScreen> {
                         ),
                         IconButton(
                           icon: const Icon(Icons.remove_circle_outline),
+                          tooltip: AppStrings.t('removeOption'),
                           onPressed: _options.length <= 1 ? null : () => _removeOption(i),
                         ),
                       ],

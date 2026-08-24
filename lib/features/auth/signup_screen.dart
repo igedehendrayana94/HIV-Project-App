@@ -47,6 +47,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
+          tooltip: AppStrings.t('back'),
           onPressed: () => context.go('/'),
         ),
       ),

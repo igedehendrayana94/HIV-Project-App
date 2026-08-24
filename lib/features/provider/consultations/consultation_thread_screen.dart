@@ -201,6 +201,7 @@ class _ConsultationThreadScreenState extends State<ConsultationThreadScreen> {
                         IconButton(
                           onPressed: _status == 'RESOLVED' || _busy ? null : _send,
                           icon: const Icon(Icons.send),
+                          tooltip: AppStrings.t('send'),
                         ),
                       ],
                     ),

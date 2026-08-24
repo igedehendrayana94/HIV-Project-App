@@ -251,6 +251,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         IconButton(
                           onPressed: _escalated || _sending ? null : _send,
                           icon: const Icon(Icons.send),
+                          tooltip: AppStrings.t('send'),
                         ),
                       ],
                     ),

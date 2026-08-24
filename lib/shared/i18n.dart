@@ -29,6 +29,7 @@ const Map<String, Map<AppLocale, String>> _strings = {
   'create': {AppLocale.en: 'Create', AppLocale.id: 'Buat'},
   'edit': {AppLocale.en: 'Edit', AppLocale.id: 'Ubah'},
   'delete': {AppLocale.en: 'Delete', AppLocale.id: 'Hapus'},
+  'send': {AppLocale.en: 'Send', AppLocale.id: 'Kirim'},
   'approve': {AppLocale.en: 'Approve', AppLocale.id: 'Setujui'},
   'reject': {AppLocale.en: 'Reject', AppLocale.id: 'Tolak'},
   'active': {AppLocale.en: 'Active', AppLocale.id: 'Aktif'},
