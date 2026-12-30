@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/auth_state.dart';
 import '../../../core/api_client.dart';
 import '../../../shared/async_error_view.dart';
 import '../../../shared/i18n.dart';
@@ -7,11 +8,13 @@ import '../../../shared/risk_pill.dart';
 import '../../patient/screening/models.dart';
 
 final _patientProvider = FutureProvider.family<Map<String, dynamic>, int>((ref, patientId) async {
+  ref.watch(sessionUserIdProvider);
   final res = await dio.get('/patients/$patientId');
   return {'patient': res.data['patient'], 'rank': res.data['rank']};
 });
 
 final patientHistoryProvider = FutureProvider.family<Map<String, dynamic>, int>((ref, patientId) async {
+  ref.watch(sessionUserIdProvider);
   final res = await dio.get('/patients/$patientId/history');
   return {
     'symptomReports': res.data['symptomReports'] as List,

@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/auth_state.dart';
 import '../../../core/api_client.dart';
 
 class RiskCount {
@@ -37,6 +38,7 @@ class MyReports {
 // GET /api/reports/mine — mirrors reports/page.tsx's MyScreeningsReport (own conducted
 // screenings only), the non-admin branch of the web Reports page.
 final myReportsProvider = FutureProvider<MyReports>((ref) async {
+  ref.watch(sessionUserIdProvider);
   final res = await dio.get('/reports/mine');
   return MyReports(
     distribution: (res.data['distribution'] as List)

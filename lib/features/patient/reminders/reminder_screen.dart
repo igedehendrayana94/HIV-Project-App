@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/auth_state.dart';
 import '../../../core/api_client.dart';
 import '../../../core/local_notifications.dart';
 import '../../../core/theme.dart';
@@ -12,6 +13,7 @@ import '../../../shared/i18n.dart';
 // Provider/Admin set this (web app's /reminders page) — PATIENT is read-only here, matching
 // POST /api/reminders staying Provider/Admin-only server-side.
 final reminderProvider = FutureProvider<Map<String, dynamic>?>((ref) async {
+  ref.watch(sessionUserIdProvider);
   final res = await dio.get('/reminders');
   return res.data['reminder'] as Map<String, dynamic>?;
 });

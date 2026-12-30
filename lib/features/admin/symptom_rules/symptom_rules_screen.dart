@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/auth_state.dart';
 import '../../../core/api_client.dart';
 import '../../../core/theme.dart';
 import '../../../shared/app_card.dart';
@@ -18,6 +19,7 @@ class SymptomRule {
 }
 
 final symptomRulesProvider = FutureProvider<List<SymptomRule>>((ref) async {
+  ref.watch(sessionUserIdProvider);
   final res = await dio.get('/admin/symptom-rules');
   return (res.data['rules'] as List).map((r) => SymptomRule.fromJson(r as Map<String, dynamic>)).toList();
 });

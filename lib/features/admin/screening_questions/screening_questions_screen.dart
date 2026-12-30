@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/auth_state.dart';
 import '../../../core/api_client.dart';
 import '../../../core/theme.dart';
 import '../../../shared/app_card.dart';
@@ -53,6 +54,7 @@ class ScreeningQuestion {
 }
 
 final screeningQuestionsProvider = FutureProvider<List<ScreeningQuestion>>((ref) async {
+  ref.watch(sessionUserIdProvider);
   final res = await dio.get('/admin/screening-questions');
   return (res.data['questions'] as List).map((q) => ScreeningQuestion.fromJson(q as Map<String, dynamic>)).toList();
 });

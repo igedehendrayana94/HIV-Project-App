@@ -23,7 +23,7 @@ class PatientHomeScreen extends ConsumerWidget {
     // the same signal the whole app already relies on for this (see history_provider.dart's
     // own comment). Only hides the card on a confirmed-linked result; still loading or any
     // other error leaves it visible, RegisterPatientScreen's own guard is the real backstop.
-    final alreadyLinked = ref.watch(screeningHistoryProvider).hasValue;
+    final alreadyLinked = ref.watch(screeningHistoryProvider) is AsyncData;
     return Scaffold(
       appBar: AppBar(title: Text(AppStrings.t('appName'))),
       body: Stack(

@@ -73,3 +73,7 @@ class AuthController extends AsyncNotifier<AuthUser?> {
 }
 
 final authProvider = AsyncNotifierProvider<AuthController, AuthUser?>(AuthController.new);
+
+// Every provider that caches server data watches this, so a different account on the same
+// phone never sees data cached for the previous one.
+final sessionUserIdProvider = Provider<int?>((ref) => ref.watch(authProvider).value?.userId);
